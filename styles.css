@@ -1,0 +1,1502 @@
+
+/* =====================================================
+   METAFORMA — HOJA DE ESTILOS
+   =====================================================
+
+   Este archivo controla cómo se VE tu página web.
+
+   HTML = qué elementos tiene la página.
+   CSS  = cómo se ven esos elementos.
+   JavaScript = cómo funcionan los botones.
+
+   IMPORTANTE:
+   Los comentarios como este no afectan al diseño.
+   Sirven para explicar el código.
+
+   ÍNDICE:
+
+   1. Colores y configuración general
+   2. Pantallas y transiciones
+   3. Títulos y botones
+   4. Logotipo
+   5. Primera pantalla: pregunta
+   6. Pantallas: Sí y No
+   7. Menú de navegación
+   8. Presentación de marca
+   9. Manifiesto y video
+  10. Manual de marca
+  11. Tramas y animaciones
+  12. Cierre de la sección de marca
+  13. Portfolio
+  14. Adaptación a celulares
+  15. Accesibilidad
+
+===================================================== */
+
+
+/* =====================================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+===================================================== */
+
+/*
+   :root guarda los colores principales de Metaforma.
+
+   Si cambiás un color acá, cambiará en todos los
+   lugares donde se utilice esa variable.
+
+   --ink   = gris oscuro
+   --lime  = verde lima
+   --vio   = violeta principal
+   --deep  = violeta oscuro
+   --paper = gris muy claro
+   --white = blanco
+*/
+
+:root {
+    --ink: #2d2d2c;
+    --lime: #acf935;
+    --vio: #8c52ff;
+    --deep: #57328b;
+    --paper: #ececea;
+    --white: #fff;
+
+    /* Margen lateral: crece con la pantalla y se frena en monitores grandes */
+    --gutter: max(clamp(24px, 7vw, 100px), calc((100vw - 1280px) / 2));
+
+    /* Facilita el cálculo de tamaños */
+    box-sizing: border-box;
+
+    /* Respeta las zonas seguras de algunos celulares */
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* CONFIGURACIÓN DEL DOCUMENTO */
+
+html {
+    /* Evita que el contenido quede tapado arriba */
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+
+    /* Hace suave el desplazamiento entre secciones */
+    scroll-behavior: smooth;
+}
+
+
+/* CONFIGURACIÓN DE TODOS LOS ELEMENTOS */
+
+*,
+*::before,
+*::after {
+    /* Todos los elementos usan el mismo cálculo */
+    box-sizing: inherit;
+
+    /* Elimina márgenes predeterminados */
+    margin: 0;
+}
+
+
+/* CUERPO DE LA PÁGINA */
+
+body {
+    /* Fuente principal */
+    font-family: Montserrat, system-ui, sans-serif;
+
+    /* Color del texto */
+    color: var(--ink);
+
+    /* Fondo blanco */
+    background: var(--white);
+
+    /* Evita desplazamiento horizontal accidental */
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   2. PANTALLAS Y TRANSICIONES
+===================================================== */
+
+/*
+   Tu página tiene tres secciones principales:
+
+   #s1   = pantalla de bienvenida
+   #s2   = presentación de Metaforma
+   #port = portfolio
+
+   JavaScript decide cuál mostrar.
+*/
+
+
+/* SECCIONES PRINCIPALES */
+
+.sec {
+    /* Ocultas inicialmente */
+    display: none;
+
+    /* Altura mínima igual a la pantalla */
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+/* SECCIÓN ACTIVA */
+
+.sec.on {
+    display: block;
+}
+
+
+/* PANTALLAS DE LA BIENVENIDA */
+
+.scr {
+    display: none;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    /* Centra el contenido */
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    /* Permite colocar decoraciones dentro */
+    position: relative;
+
+    /* Oculta decoraciones que sobresalen */
+    overflow: hidden;
+
+    /* Espacio interior */
+    padding: 48px 24px;
+}
+
+
+/* PANTALLA VISIBLE */
+
+.scr.on {
+    display: flex;
+
+    /* Aplica la animación de entrada */
+    animation: in .5s ease;
+}
+
+
+/* ANIMACIÓN DE ENTRADA */
+
+@keyframes in {
+
+    from {
+        opacity: 0;
+        transform: scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   3. TÍTULOS Y BOTONES
+===================================================== */
+
+
+/* TÍTULOS PRINCIPALES */
+
+h1,
+h2 {
+    /* Letra gruesa */
+    font-weight: 800;
+
+    /* Letras ligeramente más juntas */
+    letter-spacing: -.04em;
+
+    /* Altura entre líneas */
+    line-height: .95;
+}
+
+
+/* DISEÑO GENERAL DE LOS BOTONES */
+
+.btn {
+    display: inline-block;
+
+    /* Sin borde */
+    border: 0;
+
+    /* Bordes completamente redondeados */
+    border-radius: 99px;
+
+    /* Tamaño interior del botón */
+    padding: 16px 44px;
+
+    /* Tipografía del botón */
+    font: 700 15px Montserrat, sans-serif;
+
+    /* Separación entre letras */
+    letter-spacing: .04em;
+
+    /* Cursor de mano */
+    cursor: pointer;
+
+    /* Sin subrayado */
+    text-decoration: none;
+
+    /* Texto en mayúsculas */
+    text-transform: uppercase;
+
+    /* Movimiento suave */
+    transition: transform .2s;
+}
+
+
+/* EFECTO AL PASAR EL MOUSE */
+
+.btn:hover {
+    transform: translateY(-3px) rotate(-1deg);
+}
+
+
+/* INDICADOR PARA NAVEGACIÓN CON TECLADO */
+
+.btn:focus-visible,
+.cat:focus-visible,
+.again:focus-visible,
+.flecha:focus-visible,
+nav a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+
+/* COLORES DE LOS BOTONES */
+
+/* Botón verde lima */
+.lime {
+    background: var(--lime);
+    color: #000;
+}
+
+/* Botón violeta */
+.vio {
+    background: var(--vio);
+    color: #fff;
+}
+
+/* Botón blanco */
+.wh {
+    background: #fff;
+    color: #000;
+}
+
+
+/* =====================================================
+   4. LOGOTIPO DE METAFORMA
+===================================================== */
+
+/*
+   Estas reglas controlan el logo que aparece
+   en distintas partes de la página.
+
+   El tamaño se puede definir desde HTML
+   mediante la variable --s.
+*/
+
+.logo {
+    display: inline-flex;
+
+    align-items: flex-end;
+
+    gap: 2px;
+
+    font-weight: 800;
+
+    letter-spacing: -.05em;
+
+    line-height: .8;
+
+    color: #000;
+
+    /* Tamaño predeterminado: 48 píxeles */
+    font-size: var(--s, 48px);
+}
+
+
+/* SÍMBOLO DEL LOGO */
+
+.logo svg {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: -.1em;
+}
+
+
+/* TEXTOS DEL LOGO */
+
+.logo .t {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
+/* FRASE PEQUEÑA DEBAJO DEL LOGO */
+
+.logo small {
+    font-size: .2em;
+    letter-spacing: -.02em;
+    margin: .5em 0 0 .6em;
+}
+
+
+/* PUNTO VERDE DEL LOGO */
+
+.logo i {
+    color: var(--lime);
+    font-style: normal;
+}
+
+
+/* VARIANTE BLANCA */
+
+.inv {
+    color: #fff;
+}
+
+
+/* =====================================================
+   5. PRIMERA PANTALLA — PREGUNTA
+===================================================== */
+
+/*
+   Esta es la pantalla que pregunta:
+
+   ¿ESTÁS LISTO PARA TRANSFORMARTE?
+
+   Su identificador HTML es #ask.
+*/
+
+
+/* FONDO DE LA PREGUNTA */
+
+#ask {
+    background: #fff;
+}
+
+
+/* DECORACIONES LATERALES */
+
+#ask .band {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 80px;
+
+    background:
+        radial-gradient(
+            circle at 0 50%,
+            var(--ink) 48%,
+            var(--lime) 50%
+        )
+        0 0 / 80px 160px repeat-y;
+}
+
+
+/* DECORACIÓN DEL LADO DERECHO */
+
+#ask .band.r {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+
+/* CONTENEDOR DE LA PREGUNTA */
+
+#ask .box {
+    position: relative;
+    max-width: 900px;
+}
+
+
+/* TAMAÑO DEL TÍTULO PRINCIPAL */
+
+#ask h1 {
+    /* Se adapta automáticamente a la pantalla */
+    font-size: clamp(44px, 9vw, 120px);
+
+    margin: 36px 0 48px;
+}
+
+
+/* EFECTO DE CINTA SOBRE EL TEXTO */
+
+.tape {
+    position: relative;
+    display: inline-block;
+}
+
+
+/* FORMA DECORATIVA DE LA CINTA */
+
+.tape::after {
+    content: "";
+
+    position: absolute;
+
+    left: -6%;
+    right: -6%;
+    top: 22%;
+
+    height: 56%;
+
+    background:
+        linear-gradient(
+            100deg,
+            #e9e5d8,
+            #f6f3ea 40%,
+            #dcd7c6
+        );
+
+    transform: rotate(-2deg);
+
+    clip-path:
+        polygon(
+            0 12%,
+            4% 0,
+            96% 6%,
+            100% 0,
+            98% 100%,
+            3% 92%
+        );
+
+    box-shadow: 0 6px 12px rgba(0,0,0,.15);
+}
+
+
+/* FILA QUE CONTIENE LOS BOTONES SÍ Y NO */
+
+.row {
+    display: flex;
+
+    gap: 24px;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+}
+
+
+/* CÍRCULO DECORATIVO */
+
+.sticker {
+    position: absolute;
+
+    top: 8%;
+    right: 10%;
+
+    width: clamp(70px, 11vw, 150px);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            var(--vio),
+            var(--lime),
+            var(--deep),
+            var(--vio)
+        );
+
+    transform: rotate(14deg);
+
+    box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+
+/* =====================================================
+   6. PANTALLAS SÍ Y NO
+===================================================== */
+
+
+/* PANTALLA CUANDO SE PRESIONA SÍ */
+
+#yes {
+    background: var(--vio);
+    color: var(--ink);
+}
+
+
+/* DECORACIÓN SUPERIOR */
+
+#yes::before {
+    content: "";
+
+    position: absolute;
+
+    top: -6vh;
+    left: 30%;
+
+    width: 40%;
+    height: 22vh;
+
+    background: #f5f5f5;
+
+    border-radius: 0 0 60% 40%;
+}
+
+
+/* TÍTULO DE LA PANTALLA SÍ */
+
+#yes h1 {
+    font-size: clamp(42px, 8.6vw, 118px);
+}
+
+
+/* PALABRA DESTACADA EN BLANCO */
+
+#yes h1 b {
+    color: #fff;
+}
+
+
+/* FRASE DEBAJO DEL TÍTULO */
+
+#yes p {
+    color: #fff;
+
+    letter-spacing: .06em;
+
+    margin: 28px 0 36px;
+}
+
+
+/* PANTALLA CUANDO SE PRESIONA NO */
+
+#no {
+    background: var(--ink);
+    color: #fff;
+}
+
+
+/* PRIMERA FRASE */
+
+#no p.a {
+    font-weight: 300;
+
+    font-size: clamp(18px, 3vw, 34px);
+
+    letter-spacing: .04em;
+}
+
+
+/* SEGUNDA FRASE */
+
+#no p.b {
+    font-size: 14px;
+
+    letter-spacing: .08em;
+
+    margin: 22px 0 56px;
+}
+
+
+/* DECORACIÓN DE LA PANTALLA NO */
+
+#no .scribble {
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    margin: -60px 0 0 360px;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   7. MENÚ DE NAVEGACIÓN
+===================================================== */
+
+/*
+   Este es el menú que contiene:
+
+   MANIFIESTO
+   MANUAL DE MARCA
+   MANUAL ANIMADO
+*/
+
+nav {
+    /* Se mantiene arriba al desplazarse */
+    position: sticky;
+
+    top: 0;
+
+    /* Se muestra por encima de otros elementos */
+    z-index: 5;
+
+    display: flex;
+
+    justify-content: center;
+
+    /* Separación entre opciones */
+    gap: clamp(20px, 6vw, 90px);
+
+    /* Espacio interior */
+    padding:
+        calc(18px + env(safe-area-inset-top, 0px))
+        16px
+        18px;
+
+    background: #fff;
+
+    font-size: 12px;
+
+    letter-spacing: .06em;
+
+    text-transform: uppercase;
+}
+
+
+/* ENLACES DEL MENÚ */
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+
+/* SUBRAYADO AL PASAR EL MOUSE */
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   8. PRESENTACIÓN DE MARCA
+===================================================== */
+
+/*
+   Es la zona donde aparece el logo grande
+   de Metaforma.
+*/
+
+.hero {
+    display: grid;
+
+    /* Centra el contenido */
+    place-items: center;
+
+    /* Espacio superior e inferior */
+    padding: 12vh 24px;
+}
+
+
+/* =====================================================
+   9. MANIFIESTO Y VIDEO
+===================================================== */
+
+/*
+   Esta es la sección de fondo VIOLETA.
+
+   Contiene el texto del manifiesto,
+   la frase destacada y la ilustración.
+
+   También agregamos el estilo del video MP4.
+*/
+
+
+/* SECCIÓN VIOLETA */
+
+.manif {
+    background: var(--vio);
+
+    display: grid;
+
+    /* Dos columnas */
+    grid-template-columns: 1.2fr 1fr;
+
+    /* Alinea verticalmente el contenido */
+    align-items: center;
+
+    /* Separación entre columnas */
+    gap: 32px;
+
+    /* Espacio interior */
+    padding: 80px var(--gutter);
+}
+
+
+/* TEXTO DEL MANIFIESTO */
+
+.manif p {
+    font-size: clamp(16px, 1.6vw, 22px);
+
+    font-weight: 300;
+
+    line-height: 1.5;
+
+    max-width: 46ch;
+}
+
+
+/* FRASE DESTACADA */
+
+.manif strong {
+    display: block;
+
+    margin: 24px 0;
+}
+
+
+/* ILUSTRACIÓN DE LA DERECHA */
+
+.manif .figure {
+    justify-self: center;
+
+    width: min(300px, 70%);
+
+    aspect-ratio: 3/4;
+
+    border-radius: 140px 140px 20px 20px;
+
+    background:
+        conic-gradient(
+            from 200deg,
+            var(--deep),
+            var(--lime),
+            var(--vio),
+            var(--deep)
+        );
+
+    display: grid;
+
+    place-items: center;
+
+    font-weight: 800;
+
+    font-size: clamp(28px, 4vw, 52px);
+
+    color: #fff;
+
+    transform: rotate(180deg);
+
+    letter-spacing: -.04em;
+}
+
+
+/* -----------------------------------------------------
+   VIDEO MANIFIESTO
+----------------------------------------------------- */
+
+/*
+   Esta parte controla el video manifiesto.mp4.
+
+   width: 450px
+   Es el ancho del video.
+
+   Si lo querés más pequeño:
+   cambiá 450px por 350px.
+
+   Si lo querés más grande:
+   cambiá 450px por 550px.
+
+   max-width: 100%
+   Evita que sobresalga del espacio disponible.
+
+   height: auto
+   Conserva las proporciones originales.
+
+   margin: 30px auto
+   Deja espacio y centra horizontalmente.
+
+   border-radius
+   Redondea las esquinas.
+*/
+
+.video-manifiesto {
+    display: block;
+
+    width: 450px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    margin: 30px auto;
+
+    border-radius: 12px;
+}
+
+
+/* =====================================================
+   10. MANUAL DE MARCA
+===================================================== */
+
+/*
+   Esta sección tiene fondo blanco.
+
+   Incluye:
+   - Explicación del logotipo
+   - Presentación del logo
+   - Paleta de colores
+*/
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.manual {
+    display: grid;
+
+    /* Dos columnas */
+    grid-template-columns: 1fr 1fr;
+
+    gap: 48px;
+
+    align-items: center;
+
+    padding: 90px var(--gutter);
+
+    background: #fff;
+
+    position: relative;
+}
+
+
+/* PÁRRAFOS DEL MANUAL */
+
+.manual p {
+    font-weight: 300;
+
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+
+    max-width: 48ch;
+}
+
+
+/* LÍNEA DECORATIVA VERDE */
+
+.brk {
+    border: 3px solid var(--lime);
+
+    border-bottom: 0;
+
+    height: 22px;
+
+    margin-bottom: 18px;
+
+    text-align: center;
+}
+
+
+/* PALETA DE COLORES */
+
+.pal {
+    display: grid;
+
+    /* Cuatro colores en una fila */
+    grid-template-columns: repeat(4, 1fr);
+
+    margin-top: 36px;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+/* CADA RECTÁNGULO DE COLOR */
+
+.pal div {
+    padding: 70px 12px 12px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   11. TRAMAS Y ANIMACIONES
+===================================================== */
+
+
+/* TRAMAS GRÁFICAS DE LA MARCA */
+
+.trama {
+    display: grid;
+
+    /* Cinco columnas */
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 8px;
+
+    padding: 0 var(--gutter) 90px;
+}
+
+
+/* CADA RECTÁNGULO DE LA TRAMA */
+
+.trama div {
+    aspect-ratio: 3/4;
+
+    border-radius: 24px;
+}
+
+
+/* SECCIÓN DEL MANUAL ANIMADO */
+
+.anim {
+    background: var(--paper);
+
+    padding: 90px 24px;
+
+    text-align: center;
+}
+
+
+/* PANTALLA DE LA ANIMACIÓN */
+
+.anim .screen {
+    max-width: 760px;
+
+    margin: 28px auto 0;
+
+    /* Proporción horizontal de video */
+    aspect-ratio: 16/9;
+
+    background: var(--ink);
+
+    border-radius: 14px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: var(--lime);
+
+    font-weight: 800;
+
+    font-size: clamp(48px, 12vw, 150px);
+
+    letter-spacing: -.05em;
+}
+
+
+/* =====================================================
+   12. CIERRE DE LA PRESENTACIÓN
+===================================================== */
+
+/*
+   Sección oscura que dice:
+
+   ¿SABÉS QUÉ HACEMOS?
+
+   Incluye el botón DESVIRTUÁ.
+*/
+
+.cta {
+    background: var(--ink);
+
+    color: #fff;
+
+    text-align: center;
+
+    padding: 110px 24px 120px;
+}
+
+
+/* TEXTO PEQUEÑO */
+
+.cta p {
+    font-size: 13px;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.cta h2 {
+    color: var(--lime);
+
+    font-size: clamp(40px, 7vw, 90px);
+
+    margin: 18px 0 44px;
+}
+
+
+/* =====================================================
+   13. PORTFOLIO
+===================================================== */
+
+/*
+   Esta es la tercera sección de la web.
+
+   Contiene las categorías:
+
+   Motion graphic
+   Modelado 3D
+   Diseño gráfico
+   Páginas webs
+   Videocaso
+*/
+
+
+/* FONDO DEL PORTFOLIO */
+
+#port {
+    background: var(--paper);
+}
+
+
+/* CABECERA VIOLETA OSCURA */
+
+.top {
+    background: var(--deep);
+
+    text-align: center;
+
+    padding: 70px 20px 80px;
+}
+
+
+/* TÍTULO METAFORMA */
+
+.top h1 {
+    font-size: clamp(56px, 13vw, 170px);
+
+    color: #fff;
+}
+
+
+/* PARTE VERDE DEL TÍTULO */
+
+.top h1 span {
+    color: var(--lime);
+}
+
+
+/* SUBTÍTULOS */
+
+.top .sub {
+    display: flex;
+
+    justify-content: space-between;
+
+    max-width: 900px;
+
+    margin: 12px auto 44px;
+
+    font-size: 13px;
+
+    letter-spacing: .06em;
+
+    color: #fff;
+
+    text-transform: uppercase;
+}
+
+
+/* SEGUNDO SUBTÍTULO EN VERDE */
+
+.top .sub span:last-child {
+    color: var(--lime);
+}
+
+
+/* CONTENEDOR DE CATEGORÍAS */
+
+.cats {
+    display: flex;
+
+    justify-content: center;
+
+    gap: clamp(10px, 2vw, 28px);
+
+    flex-wrap: wrap;
+}
+
+
+/* CÍRCULOS DE CATEGORÍAS */
+
+.cat {
+    width: clamp(96px, 14vw, 150px);
+
+    /* Mantiene la forma circular */
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    border: 0;
+
+    cursor: pointer;
+
+    font:
+        700 clamp(12px, 1.4vw, 16px)/1.1
+        Montserrat,
+        sans-serif;
+
+    letter-spacing: -.02em;
+
+    box-shadow:
+        inset 0 0 0 6px rgba(255,255,255,.12),
+        0 8px 0 rgba(0,0,0,.25);
+
+    transition: transform .25s;
+}
+
+
+/* EFECTO AL SELECCIONAR UNA CATEGORÍA */
+
+.cat:hover,
+.cat[aria-selected=true] {
+    transform: translateY(-10px) scale(1.08);
+}
+
+
+/* CATEGORÍA SELECCIONADA */
+
+.cat[aria-selected=true] {
+    box-shadow:
+        0 0 0 5px #fff,
+        0 8px 0 rgba(0,0,0,.25);
+}
+
+
+/* COLORES DE LAS CINCO CATEGORÍAS */
+
+/* Motion graphic */
+.c0 {
+    background: #111;
+    color: var(--lime);
+}
+
+/* Modelado 3D */
+.c1 {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+/* Diseño gráfico */
+.c2 {
+    background: var(--deep);
+    color: #fff;
+    border: 3px solid #7a52c4;
+}
+
+/* Páginas webs */
+.c3 {
+    background: var(--lime);
+    color: var(--deep);
+}
+
+/* Videocaso */
+.c4 {
+    background: #111;
+    color: var(--vio);
+}
+
+
+/* PRESENTACIÓN DE PROYECTOS */
+
+.show {
+    display: grid;
+
+    /* Texto a la izquierda, imagen a la derecha */
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+
+    padding:
+        70px
+        var(--gutter)
+        100px;
+
+    min-height: 560px;
+}
+
+
+/* TÍTULO DEL PROYECTO */
+
+.show h2 {
+    font-size: clamp(48px, 8vw, 110px);
+
+    color: var(--ink);
+}
+
+
+/* SEGUNDA PARTE DEL TÍTULO EN VIOLETA */
+
+.show h2 span {
+    display: block;
+    color: var(--vio);
+}
+
+
+/* DESCRIPCIÓN DEL PROYECTO */
+
+.show p {
+    margin-top: 24px;
+
+    font-weight: 300;
+
+    max-width: 40ch;
+
+    line-height: 1.5;
+}
+
+
+/* MARCO QUE SIMULA UN CELULAR */
+
+.frame {
+    justify-self: center;
+
+    width: min(300px, 80%);
+
+    /* Proporción vertical */
+    aspect-ratio: 9/17;
+
+    /* Borde negro */
+    border: 10px solid #000;
+
+    /* Esquinas redondeadas */
+    border-radius: 38px;
+
+    background:
+        linear-gradient(
+            170deg,
+            #a9d3ff,
+            #e8f3ff
+        );
+
+    display: grid;
+
+    place-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    font-weight: 700;
+
+    color: #2f4a6b;
+
+    /* Suaviza los cambios de fondo */
+    transition: background .4s;
+}
+
+
+/* BOTÓN VOLVER AL INICIO */
+
+.again {
+    margin-top: 30px;
+
+    background: none;
+
+    border: 0;
+
+    font: 700 14px Montserrat;
+
+    color: var(--vio);
+
+    cursor: pointer;
+
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   13b. FLECHA Y BOTONES DEL PORTFOLIO
+===================================================== */
+
+.show__nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.show__nav .again { margin-top: 0; }
+
+.flecha {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--vio);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.flecha:hover { transform: translateX(4px); }
+
+/* Imagen o video dentro del marco del celular (solo que no se desborde) */
+.frame img,
+.frame video {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* El foco que se mueve por código no dibuja recuadro */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Los links del menú no quedan tapados por el menú fijo */
+html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+
+
+/* =====================================================
+   14. ADAPTACIÓN A TABLET Y CELULARES
+===================================================== */
+
+/*
+   Breakpoints:
+   - 1024px: tablets y notebooks chicas
+   -  760px: celulares y tablets verticales (una columna)
+   -  480px: celulares chicos
+   - Pantallas bajas (celular acostado)
+*/
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+
+    .manif,
+    .manual,
+    .show { gap: 28px; }
+
+    .trama div { border-radius: 18px; }
+
+    .frame { width: min(260px, 80%); }
+}
+
+/* ---------- Una columna ---------- */
+@media (max-width: 760px) {
+
+    html { scroll-padding-top: calc(92px + env(safe-area-inset-top, 0px)); }
+
+    .manif,
+    .manual,
+    .show {
+        grid-template-columns: 1fr;
+    }
+
+    .manif { padding-block: 56px; }
+    .manual { padding-block: 64px; }
+
+    /* Ilustración del manifiesto más compacta */
+    .manif .figure { width: min(240px, 62%); }
+
+    /* Tramas: 2 columnas, la quinta ocupa el ancho completo */
+    .trama { grid-template-columns: repeat(2, 1fr); padding-bottom: 56px; }
+    .trama div:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 6; }
+
+    /* Decoraciones de la bienvenida */
+    #ask .band { width: 36px; background-size: 36px 72px; }
+    #ask { padding: 48px 52px; }
+    .sticker { top: 4%; right: 6%; }
+
+    #no .scribble { display: none; }
+
+    /* Menú en varias filas */
+    nav { flex-wrap: wrap; gap: 10px 22px; font-size: 11px; }
+
+    /* Paleta en 2 columnas */
+    .pal { grid-template-columns: 1fr 1fr; }
+    .pal div { padding-top: 48px; }
+
+    /* Portfolio */
+    .top { padding: 52px 16px 60px; }
+    .top .sub { flex-direction: column; gap: 6px; text-align: center; }
+
+    .show { text-align: center; padding-block: 48px 72px; min-height: 0; }
+    .show p { margin-inline: auto; }
+    .show__nav { justify-content: center; }
+    .frame { width: min(250px, 70%); }
+
+    .anim { padding-block: 64px; }
+    .cta { padding-block: 80px; }
+
+    .btn { padding: 14px 34px; }
+}
+
+/* ---------- Celulares chicos ---------- */
+@media (max-width: 480px) {
+
+    #ask .band,
+    .sticker { display: none; }
+
+    #ask { padding: 40px 24px; }
+
+    /* El logo y el título entran sin cortarse en 320px */
+    #ask .logo { --s: 36px !important; }
+    #ask h1 { font-size: clamp(28px, 9.6vw, 44px); margin: 28px 0 36px; }
+    #yes h1 { font-size: clamp(34px, 11vw, 48px); }
+    .top h1 { font-size: clamp(44px, 15vw, 70px); }
+
+    /* Sí / No lado a lado */
+    .row { gap: 14px; }
+    .row .btn { flex: 1 1 120px; max-width: 200px; padding-inline: 20px; }
+
+    .cats { gap: 10px; }
+    .cat { width: clamp(84px, 27vw, 120px); }
+
+    .manif,
+    .manual { padding-inline: 20px; }
+
+    nav { gap: 8px 16px; }
+}
+
+/* ---------- Celular acostado (poca altura) ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+
+    .scr { padding-block: 32px; }
+    #ask h1 { font-size: clamp(28px, 6vw, 52px); margin: 18px 0 24px; }
+    .hero { padding-block: 8vh; }
+}
+
+
+/* =====================================================
+   15. ACCESIBILIDAD
+===================================================== */
+
+/*
+   Algunas personas configuran sus dispositivos
+   para reducir las animaciones.
+
+   Esta regla respeta esa preferencia.
+
+   No hace falta modificarla.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =====================================================
+   FIN DEL CSS DE METAFORMA
+===================================================== */

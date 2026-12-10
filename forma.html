@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TIPOGRAFÍA: Montserrat. Para cambiarla, reemplazá este <link> y --font en style.css -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Marca la página como "con JS": activa el modo un-panel-a-la-vez (sin JS se ven todos) -->
+<script>document.documentElement.className += " js";</script>
+<title>Metaforma — Universo Forma</title>
+</head>
+<body>
+
+<main>
+<!-- HERO: wordmark + chapas (cada chapa abre SU sección). Borde de papel rasgado abajo (CSS) -->
+<section class="f-hero">
+  <div class="wrap">
+    <div class="wordmark">Meta<span>forma</span></div>
+    <div class="pair small"><span>Meta es lo que somos</span><span class="forma">Forma es lo que hacemos</span></div>
+    <nav class="badges" aria-label="Servicios">
+      <a href="#motion" data-target="motion"><div class="ph"><img src="img/chapa-motion.png" alt="" onerror="this.remove()">[ CHAPA MOTION ]</div><span class="lbl">Motion Graphics</span></a>
+      <a href="#modelado" data-target="modelado"><div class="ph"><img src="img/chapa-modelado.png" alt="" onerror="this.remove()">[ CHAPA 3D ]</div><span class="lbl">Modelado 3D</span></a>
+      <a href="#grafico" data-target="grafico"><div class="ph"><img src="img/chapa-grafico.png" alt="" onerror="this.remove()">[ CHAPA DISEÑO ]</div><span class="lbl">Diseño Gráfico</span></a>
+      <a href="#web" data-target="web"><div class="ph"><img src="img/chapa-web.png" alt="" onerror="this.remove()">[ CHAPA WEB ]</div><span class="lbl">Páginas Web</span></a>
+      <a href="#videocaso" data-target="videocaso"><div class="ph"><img src="img/chapa-videocaso.png" alt="" onerror="this.remove()">[ CHAPA VIDEO ]</div><span class="lbl">Videocasos</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- SERVICIOS: se muestra uno por vez (script.js).
+     Cada uno: título a la izquierda + botón circular "siguiente" + CELULAR a la derecha (acá va la foto o el video).
+     El clip es decorativo (img/clip.png). -->
+<div class="panels">
+
+  <!-- Motion Graphics -->
+  <section class="service" id="motion" aria-label="Motion Graphics">
+    <div class="wrap">
+      <div class="ph ph--clip" role="img" aria-label="clip"><img src="img/clip.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <h2>Motion<span>Graphics</span></h2>
+        <a class="next" href="#modelado" data-target="modelado" aria-label="Siguiente: Modelado 3D"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 4.5 19.5 12 12 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="phone">
+        <div class="carousel is-port" role="region" aria-label="Motion Graphics">
+          <div class="device"><span class="notch"></span><div class="pscreen">
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/motion.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/motion-2.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/motion-3.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/motion-4.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/motion-5.mp4" onerror="this.closest('.slide').remove()"></video></div>
+          </div>
+          <div class="dots"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modelado 3D -->
+  <section class="service" id="modelado" aria-label="Modelado 3D">
+    <div class="wrap">
+      <div class="ph ph--clip" role="img" aria-label="Clip"><img src="img/clip.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <h2>Modelado<span>3D</span></h2>
+        <a class="next" href="#grafico" data-target="grafico" aria-label="Siguiente: Diseño Gráfico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 4.5 19.5 12 12 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="phone">
+        <div class="carousel is-port" role="region" aria-label="Modelado 3D">
+          <div class="device"><span class="notch"></span><div class="pscreen">
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/modelado.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/modelado-2.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/modelado-3.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/modelado-4.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/modelado-5.mp4" onerror="this.closest('.slide').remove()"></video></div>
+          </div>
+          <div class="dots"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diseño Gráfico -->
+  <section class="service" id="grafico" aria-label="Diseño Gráfico">
+    <div class="wrap">
+      <div class="ph ph--clip" role="img" aria-label="Clip"><img src="img/clip.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <h2>Diseño<span>Gráfico</span></h2>
+        <a class="next" href="#web" data-target="web" aria-label="Siguiente: Páginas Web"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 4.5 19.5 12 12 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="phone">
+        <div class="carousel is-port" role="region" aria-label="Diseño Gráfico">
+          <div class="device"><span class="notch"></span><div class="pscreen">
+            <div class="slide"><img src="img/grafico.jpg" alt="" onerror="this.closest('.slide').remove()"></div>
+            <div class="slide"><img src="img/grafico-2.jpeg" alt="" onerror="this.closest('.slide').remove()"></div>
+            <div class="slide"><img src="img/grafico-3.png" alt="" onerror="this.closest('.slide').remove()"></div>
+            <div class="slide"><img src="img/grafico-4.png" alt="" onerror="this.closest('.slide').remove()"></div>
+          </div>
+          <div class="dots"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Páginas Web -->
+  <section class="service" id="web" aria-label="Páginas Web">
+    <div class="wrap">
+      <div class="ph ph--clip" role="img" aria-label="Clip"><img src="img/clip.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <h2>Páginas<span>Web</span></h2>
+        <a class="next" href="#videocaso" data-target="videocaso" aria-label="Siguiente: Videocasos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 4.5 19.5 12 12 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="phone">
+        <div class="carousel is-land is-laptop" role="region" aria-label="Páginas Web">
+          <div class="device"><span class="notch"></span><div class="pscreen">
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-2.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-3.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-4.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-5.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-6.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <!-- PROYECTOS WORDPRESS: el diseño de cada sitio se recorre solo, como si alguien navegara la página -->
+            <div class="slide slide--scroll"><img src="img/web-miel-y-barro.jpg" alt="Miel y Barro — sitio web" onerror="this.closest('.slide').remove()"></div>
+            <div class="slide slide--scroll"><img src="img/web-pink-crumbs.jpg" alt="Pink Crumbs — sitio web" onerror="this.closest('.slide').remove()"></div>
+            <div class="slide"><video muted playsinline preload="metadata"><source src="img/web-7.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <!-- SITIO EN VIVO (cuando el WordPress esté online): sacá los comentarios y pegá el link
+            <div class="slide slide--site" data-manual>
+              <iframe src="https://TU-SITIO-WORDPRESS.com" title="Sitio WordPress" loading="lazy" allow="fullscreen"></iframe>
+              <a class="open" href="https://TU-SITIO-WORDPRESS.com" target="_blank" rel="noopener">Abrir sitio ↗</a>
+            </div>
+            -->
+          </div>
+          <div class="dots"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videocasos -->
+  <section class="service" id="videocaso" aria-label="Videocasos">
+    <div class="wrap">
+      <div class="ph ph--clip" role="img" aria-label="Clip"><img src="img/clip.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <h2>Video<span>casos</span></h2>
+        <a class="next" href="#motion" data-target="motion" aria-label="Volver a Motion Graphics"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="phone">
+        <div class="carousel is-port" role="region" aria-label="Videocasos">
+          <div class="device"><span class="notch"></span><div class="pscreen">
+            <div class="slide"><video controls preload="metadata" playsinline data-manual><source src="img/videocaso.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video controls preload="metadata" playsinline data-manual><source src="img/videocaso-2.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video controls preload="metadata" playsinline data-manual><source src="img/videocaso-3.mp4" onerror="this.closest('.slide').remove()"></video></div>
+            <div class="slide"><video controls preload="metadata" playsinline data-manual><source src="img/videocaso-4.mp4" onerror="this.closest('.slide').remove()"></video></div>
+          </div>
+          <div class="dots"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="wrap"><p>Metaforma — Lo de siempre como nunca.</p><a href="meta.html">Volver a Universo Meta</a></div></footer>
+<!-- Un servicio visible a la vez (incluido acá para que Forma funcione aunque falte script.js) -->
+<script>
+(function () {
+  var panels = [].slice.call(document.querySelectorAll(".service"));
+  var badges = [].slice.call(document.querySelectorAll(".badges a"));
+  var triggers = [].slice.call(document.querySelectorAll("[data-target]"));
+  function show(id, scroll) {
+    var t = document.getElementById(id);
+    if (!t || panels.indexOf(t) === -1) { t = panels[0]; id = t.id; }
+    panels.forEach(function (p) {
+      var on = p === t;
+      var was = p.classList.contains("is-active");
+      p.classList.toggle("is-active", on);
+      if (on !== was) p.dispatchEvent(new Event(on ? "panelshow" : "panelhide"));
+      [].forEach.call(p.querySelectorAll("video"), function (v) {
+        if (on) { if (v.autoplay) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } } else { v.pause(); }
+      });
+    });
+    badges.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-target") === id); });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" }); /* siempre sube al inicio de la página */
+  }
+  triggers.forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); show(el.getAttribute("data-target"), !el.classList.contains("next")); }); /* el botón → no mueve la página */
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1), false); });
+  show(location.hash.slice(1), false);
+  /* al entrar a la página (aunque venga con #servicio) empieza arriba */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function () { window.scrollTo(0, 0); });
+})();
+</script>
+
+<!-- CARRUSEL de cada celular: tipo TikTok. Vertical = sube de abajo; horizontal = el celular gira y desliza de costado -->
+<script>
+(function () {
+  var INTERVAL = 4500; /* ms que dura cada FOTO (cambialo acá) */
+  var SCROLL_MS = 14000; /* ms que tarda en recorrerse un diseño de página completa */
+  var SWIPE = 45;      /* px mínimos de arrastre para pasar de pieza */
+  var STATES = ["is-on", "is-next", "is-prev", "no-anim"];
+  function setState(el, state, noAnim) {
+    STATES.forEach(function (c) { el.classList.remove(c); });
+    el.classList.add(state);
+    if (noAnim) el.classList.add("no-anim");
+  }
+  [].forEach.call(document.querySelectorAll(".carousel"), function (root) {
+    var screen = root.querySelector(".pscreen");
+    var device = root.querySelector(".device");
+    var dotsBox = root.querySelector(".dots");
+    var panel = root.closest(".service");
+    var current = null, timer = null, hover = false, lockUntil = 0, turning = false;
+    root.tabIndex = 0;
+    function slides() { return [].slice.call(screen.querySelectorAll(".slide")); }
+    function visible() { return root.offsetParent !== null; }
+    function isLand() { return root.classList.contains("is-land"); }
+    function clear() { clearTimeout(timer); timer = null; }
+    function media(el) { return el && el.querySelector("video"); }
+    var laptop = root.classList.contains("is-laptop"); /* la laptop es siempre horizontal */
+    function orientOf(el) { return laptop || (el && el.classList.contains("is-wide")) ? "land" : "port"; }
+
+    /* Gira el celular (con animación) si cambia el formato */
+    function applyOrient(ori, spin) {
+      var now = isLand() ? "land" : "port";
+      if (ori === now) return;
+      root.classList.toggle("is-land", ori === "land");
+      root.classList.toggle("is-port", ori === "port");
+      if (spin) {
+        root.classList.remove("spin-land", "spin-port");
+        void root.offsetWidth;
+        root.classList.add(ori === "land" ? "spin-land" : "spin-port");
+      }
+    }
+    device.addEventListener("animationend", function (e) { if (e.target !== device) return; if (e.animationName === "settle") root.classList.remove("settle"); if (e.animationName === "kick") root.classList.remove("kick"); });
+
+    /* Mide cada pieza: apaisada => celular horizontal; vertical => celular vertical */
+    function mark(m) {
+      var w = m.videoWidth || m.naturalWidth, h = m.videoHeight || m.naturalHeight, sl = m.closest(".slide");
+      if (!(w && h) || !sl) return;
+      var r = w / h, wide = w > h, target = wide ? 1.778 : 0.5625;
+      sl.classList.toggle("is-wide", wide);
+      if (m.tagName === "IMG" && m.currentSrc) sl.style.setProperty("--bg", "url(\"" + m.currentSrc + "\")"); /* relleno desenfocado */
+      sl.classList.toggle("is-contain", Math.max(r / target, target / r) > 1.3);
+      if (sl === current && !turning) applyOrient(orientOf(sl), false);
+    }
+    root.addEventListener("loadedmetadata", function (e) { mark(e.target); schedule(); }, true);
+    root.addEventListener("load", function (e) { mark(e.target); }, true);
+
+    function drawDots() {
+      var s = slides();
+      dotsBox.innerHTML = "";
+      dotsBox.style.display = s.length > 1 ? "" : "none";
+      s.forEach(function (el, idx) {
+        var d = document.createElement("button");
+        d.type = "button"; d.className = "dot" + (el === current ? " is-on" : "");
+        d.setAttribute("aria-label", "Ir a la pieza " + (idx + 1));
+        d.addEventListener("click", function () { go(idx, idx < s.indexOf(current) ? -1 : 1); });
+        dotsBox.appendChild(d);
+      });
+    }
+    function schedule() {
+      clear();
+      var s = slides();
+      if (s.length < 2 || !current || hover) return;
+      if (current.classList.contains("slide--site")) return;      /* sitio WordPress: avanza el usuario */
+      var v = media(current), ms = INTERVAL;
+      if (current.classList.contains("slide--scroll")) ms = SCROLL_MS + 2200;   /* página que se recorre: espera a que termine */
+      if (v) {
+        if (v.hasAttribute("data-manual")) return;               /* videocaso: avanza el usuario */
+        ms = (isFinite(v.duration) && v.duration ? v.duration * 1000 : 20000) + 2000;
+      }
+      timer = setTimeout(function () { if (visible()) go(s.indexOf(current) + 1, 1); else schedule(); }, ms);
+    }
+    function playCurrent() {
+      slides().forEach(function (el) { var v = media(el); if (v && el !== current) v.pause(); });
+      var v = media(current);
+      if (v && visible() && !v.hasAttribute("data-manual")) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    /* Cambio de formato: el celular gira CON la pieza vieja puesta; al terminar el giro entra la nueva */
+    function turnTo(nx) {
+      var s = slides(), toLand = orientOf(nx) === "land", fromOri = isLand() ? "land" : "port";
+      var oW = device.offsetWidth, oH = device.offsetHeight;
+      applyOrient(orientOf(nx), false);                       /* mido cómo quedará el celular ya girado... */
+      var nW = device.offsetWidth, nH = device.offsetHeight;
+      applyOrient(fromOri, false);                            /* ...y vuelvo (todo en el mismo frame, no se ve) */
+      root.style.setProperty("--k", String(toLand ? nW / oH : nH / oW));
+      /* a mitad del giro (45°) el celular ocupa más ancho: se achica lo justo para no salirse */
+      root.style.setProperty("--m", String(Math.min(0.92, (root.clientWidth - 8) / ((oW + oH) / 1.4142))));
+      turning = true; clear(); root.classList.remove("kick");
+      var finished = false, fb;
+      function finish() {
+        if (finished) return; finished = true; clearTimeout(fb);
+        device.removeEventListener("animationend", onEnd);
+        root.classList.remove("turn-land", "turn-port");
+        s.forEach(function (el) { if (el !== nx) setState(el, "is-next", true); });
+        setState(nx, "is-on", true);
+        applyOrient(orientOf(nx), false);
+        root.classList.remove("settle"); void root.offsetWidth; root.classList.add("settle");
+        current = nx; turning = false; drawDots(); playCurrent(); schedule();
+      }
+      function onEnd(e) { if (e.target === device && /^turnTo/.test(e.animationName)) finish(); }
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
+      device.addEventListener("animationend", onEnd);
+      fb = setTimeout(finish, 1100);
+      root.classList.remove("turn-land", "turn-port", "settle");
+      void root.offsetWidth;
+      root.classList.add(toLand ? "turn-land" : "turn-port");
+    }
+    function go(n, dir) {
+      if (turning) return;
+      var s = slides(); if (!s.length) return;
+      var nx = s[(n + s.length) % s.length];
+      if (nx === current) return;
+      dir = dir || 1;
+      var changes = current && root.contains(current) && orientOf(nx) !== orientOf(current);
+      if (changes) { turnTo(nx); return; }
+      s.forEach(function (el) { if (el !== current && el !== nx) setState(el, "is-next", true); });
+      if (current && root.contains(current)) {                    /* mismo formato: vertical sube, horizontal desliza */
+        setState(nx, dir > 0 ? "is-next" : "is-prev", true);
+        void nx.offsetHeight;
+        setState(nx, "is-on");
+        setState(current, dir > 0 ? "is-prev" : "is-next");
+        root.style.setProperty("--tilt", (dir > 0 ? -1.4 : 1.4) + "deg");   /* el celular "da un golpe" en la dirección del cambio */
+        root.classList.remove("kick"); void root.offsetWidth; root.classList.add("kick");
+      } else { setState(nx, "is-on", true); applyOrient(orientOf(nx), false); }
+      current = nx; drawDots(); playCurrent(); schedule();
+    }
+    function step(dir) {
+      if (Date.now() < lockUntil) return;
+      lockUntil = Date.now() + 900;
+      go(slides().indexOf(current) + dir, dir);
+    }
+    function ensure() {
+      var s = slides();
+      if (!s.length) { current = null; drawDots(); return; }
+      if (!current || !root.contains(current)) { current = null; go(0, 1); } else { drawDots(); schedule(); }
+    }
+
+    /* Swipe (dedo o mouse): vertical = arriba/abajo, horizontal = izquierda/derecha */
+    var sx = 0, sy = 0, tracking = false;
+    device.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest(".dot")) return;
+      if (e.target.tagName === "VIDEO" && e.target.hasAttribute("controls")) {  /* no pisar la barra del reproductor */
+        var r = e.target.getBoundingClientRect(); if (e.clientY > r.bottom - 56) return;
+      }
+      sx = e.clientX; sy = e.clientY; tracking = true;
+    });
+    device.addEventListener("pointerup", function (e) {
+      if (!tracking) return; tracking = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      var d = isLand() ? dx : dy, o = isLand() ? dy : dx;
+      if (Math.abs(d) < SWIPE || Math.abs(d) < Math.abs(o)) return;
+      step(d < 0 ? 1 : -1);
+    });
+    device.addEventListener("pointercancel", function () { tracking = false; });
+    device.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    /* Rueda del mouse / trackpad sobre el celular */
+    device.addEventListener("wheel", function (e) {
+      if (slides().length < 2) return;
+      var d = isLand() && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 20) return;
+      e.preventDefault(); step(d > 0 ? 1 : -1);
+    }, { passive: false });
+    /* Teclado */
+    root.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowDown" || k === "ArrowRight" || k === "PageDown") { e.preventDefault(); step(1); }
+      else if (k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); step(-1); }
+    });
+
+    root.addEventListener("ended", function (e) { if (e.target.tagName === "VIDEO" && !e.target.hasAttribute("data-manual")) go(slides().indexOf(current) + 1, 1); }, true);
+    root.addEventListener("mouseenter", function () { hover = true; clear(); });
+    root.addEventListener("mouseleave", function () { hover = false; schedule(); });
+    if (panel) {
+      panel.addEventListener("panelshow", function () { playCurrent(); schedule(); });
+      panel.addEventListener("panelhide", function () { clear(); slides().forEach(function (el) { var v = media(el); if (v) v.pause(); }); });
+    }
+    new MutationObserver(ensure).observe(screen, { childList: true });
+    slides().forEach(function (el) {
+      setState(el, "is-next", true);
+      var m = el.querySelector("img,video");
+      if (m && (m.complete || m.readyState >= 1)) mark(m);
+    });
+    ensure();
+  });
+})();
+</script>
+
+<!-- Páginas que se recorren solas: mide cuánto hay que bajar (imagen alta - pantalla) -->
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll(".slide--scroll"), function (sl) {
+    var img = sl.querySelector("img");
+    function fit() { if (!img.offsetHeight || !sl.clientHeight) return; sl.style.setProperty("--dy", Math.max(0, img.offsetHeight - sl.clientHeight) + "px"); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(sl); ro.observe(img); } else window.addEventListener("resize", fit);
+    img.addEventListener("load", fit); fit();
+  });
+})();
+</script>
+
+<!-- SITIO WORDPRESS: se renderiza como escritorio (1440 px de ancho) y se achica para entrar en la laptop -->
+<script>
+(function () {
+  var W = 1440;
+  [].forEach.call(document.querySelectorAll(".slide--site"), function (sl) {
+    var f = sl.querySelector("iframe");
+    function fit() {
+      var w = sl.clientWidth, h = sl.clientHeight; if (!w || !h) return;
+      var k = w / W;
+      f.style.width = W + "px"; f.style.height = (h / k) + "px"; f.style.transform = "scale(" + k + ")";
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(sl); else window.addEventListener("resize", fit);
+    fit();
+  });
+})();
+</script>
+</body>
+</html>
