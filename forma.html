@@ -25,11 +25,11 @@ if (window.__startPanel && history.replaceState) history.replaceState(null, "", 
     <div class="wordmark">Meta<span>forma</span></div>
     <div class="pair small"><span>Meta es lo que somos</span><span class="forma">Forma es lo que hacemos</span></div>
     <nav class="badges" aria-label="Servicios">
-      <a href="#motion" data-target="motion"><div class="ph"><img src="img/chapa-motion.png" alt="" onerror="this.remove()"></div><span class="lbl">Motion Graphics</span></a>
-      <a href="#modelado" data-target="modelado"><div class="ph"><img src="img/chapa-modelado.png" alt="" onerror="this.remove()"></div><span class="lbl">Modelado 3D</span></a>
-      <a href="#grafico" data-target="grafico"><div class="ph"><img src="img/chapa-grafico.png" alt="" onerror="this.remove()"></div><span class="lbl">Diseño Gráfico</span></a>
-      <a href="#web" data-target="web"><div class="ph"><img src="img/chapa-web.png" alt="" onerror="this.remove()"></div><span class="lbl">Páginas Web</span></a>
-      <a href="#videocaso" data-target="videocaso"><div class="ph"><img src="img/chapa-videocaso.png" alt="" onerror="this.remove()"></div><span class="lbl">Videocasos</span></a>
+      <a href="#motion" data-target="motion" aria-label="Motion Graphics"><div class="ph"><img src="img/chapa-motion.png" alt="" onerror="this.remove()"></div></a>
+      <a href="#modelado" data-target="modelado" aria-label="Modelado 3D"><div class="ph"><img src="img/chapa-modelado.png" alt="" onerror="this.remove()"></div></a>
+      <a href="#grafico" data-target="grafico" aria-label="Diseño Gráfico"><div class="ph"><img src="img/chapa-grafico.png" alt="" onerror="this.remove()"></div></a>
+      <a href="#web" data-target="web" aria-label="Páginas Web"><div class="ph"><img src="img/chapa-web.png" alt="" onerror="this.remove()"></div></a>
+      <a href="#videocaso" data-target="videocaso" aria-label="Videocasos"><div class="ph"><img src="img/chapa-videocaso.png" alt="" onerror="this.remove()"></div></a>
     </nav>
   </div>
 </section>
@@ -100,6 +100,8 @@ if (window.__startPanel && history.replaceState) history.replaceState(null, "", 
             <div class="slide"><img src="img/grafico-2.jpeg" alt="" onerror="this.closest('.slide').remove()"></div>
             <div class="slide"><img src="img/grafico-3.png" alt="" onerror="this.closest('.slide').remove()"></div>
             <div class="slide"><img src="img/grafico-4.png" alt="" onerror="this.closest('.slide').remove()"></div>
+            <!-- Manual de marca SYNK: al hacer click abre el PDF -->
+            <div class="slide" data-href="manual-synk.pdf"><img src="img/grafico-5.jpg" alt="Manual de marca SYNK" onerror="this.closest('.slide').remove()"></div>
           </div>
           <div class="dots"></div></div>
         </div>
@@ -442,6 +444,26 @@ if (window.__startPanel && history.replaceState) history.replaceState(null, "", 
     if (e.target.closest(".dot, .open")) return;
     if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) return;
     var h = linkOf(root.querySelector(".slide.is-on"));
+    if (h) window.open(h, "_blank", "noopener");
+  });
+})();
+</script>
+
+<!-- DISEÑO GRÁFICO → LINK: click en una pieza con data-href abre su link (el arrastre/swipe sigue cambiando de pieza) -->
+<script>
+(function () {
+  var root = document.querySelector("#grafico .carousel");
+  if (!root) return;
+  var sx = 0, sy = 0;
+  function linkOf() { var sl = root.querySelector(".slide.is-on"); return sl && sl.getAttribute("data-href"); }
+  function sync() { var d = root.querySelector(".device"); if (d) d.style.cursor = linkOf() ? "pointer" : ""; }
+  new MutationObserver(sync).observe(root, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  sync();
+  root.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; }, true);
+  root.addEventListener("click", function (e) {
+    if (e.target.closest(".dot")) return;
+    if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) return;
+    var h = linkOf();
     if (h) window.open(h, "_blank", "noopener");
   });
 })();
